@@ -1,0 +1,305 @@
+/* === ЦВЕТА И НАСТРОЙКИ === */
+:root {
+    --bg-main: #0f1115;       /* Основной тёмный фон */
+    --bg-card: #161920;       /* Фон карточек */
+    --border-color: #262b36;  /* Тонкие линии */
+    --text-main: #f3f4f6;     /* Основной белый текст */
+    --text-muted: #9ca3af;    /* Серый текст */
+    --accent: #7dd3fc;        /* Ледяной акцент */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* === ШАПКА === */
+header {
+    position: sticky;
+    top: 0;
+    background: rgba(15, 17, 21, 0.9);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-color);
+    z-index: 100;
+}
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+}
+
+.logo {
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-shard {
+    width: 14px;
+    height: 14px;
+    background: var(--accent);
+    transform: rotate(45deg);
+    display: inline-block;
+}
+
+.big-shard {
+    width: 24px;
+    height: 24px;
+    margin-bottom: 16px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 32px;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+.nav-links a:hover {
+    color: var(--text-main);
+}
+
+/* === ГЛАВНЫЙ ЭКРАН === */
+.hero {
+    padding: 120px 0 100px;
+    border-bottom: 1px solid var(--border-color);
+    background: radial-gradient(circle at 80% 20%, rgba(125, 211, 252, 0.06), transparent 45%);
+}
+
+.hero-tag {
+    display: inline-block;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--accent);
+    margin-bottom: 16px;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 16px;
+}
+
+.hero-slogan {
+    font-size: 1.5rem;
+    color: var(--text-muted);
+    margin-bottom: 36px;
+}
+
+.btn-primary {
+    display: inline-block;
+    padding: 14px 28px;
+    background-color: var(--text-main);
+    color: var(--bg-main);
+    font-weight: 600;
+    border-radius: 6px;
+    transition: 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: var(--accent);
+}
+
+/* === СЕКЦИИ === */
+section {
+    padding: 90px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.section-header {
+    margin-bottom: 40px;
+}
+
+.section-header h2 {
+    font-size: 2rem;
+    margin-bottom: 8px;
+}
+
+.section-header p {
+    color: var(--text-muted);
+}
+
+/* === О СТУДИИ === */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+}
+
+.about-text p {
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    font-size: 1.05rem;
+}
+
+.about-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    padding: 40px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.about-box h3 {
+    font-size: 1.4rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.about-box span {
+    color: var(--accent);
+    font-size: 0.9rem;
+}
+
+/* === КАРТОЧКИ ИГР === */
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+}
+
+.game-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.25s, border-color 0.25s;
+    display: flex;
+    flex-direction: column;
+}
+
+.game-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+}
+
+.game-cover {
+    height: 200px;
+    background: #1c2029;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.game-info {
+    padding: 24px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.game-status {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--accent);
+    margin-bottom: 8px;
+}
+
+.game-info h3 {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+.game-info p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 24px;
+}
+
+.game-link {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.game-link.muted {
+    color: var(--text-muted);
+}
+
+.game-card:hover .game-link:not(.muted) {
+    color: var(--accent);
+}
+
+/* === ПОДВАЛ === */
+footer {
+    padding: 60px 0;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.footer-grid {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 32px;
+}
+
+.footer-slogan {
+    margin-top: 8px;
+}
+
+.footer-contacts p {
+    margin-bottom: 8px;
+}
+
+.footer-contacts strong {
+    color: var(--text-main);
+}
+
+@media (max-width: 768px) {
+    .hero h1 { font-size: 2.5rem; }
+    .about-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+}
+
+/* === ОБЛОЖКА ИГРЫ КОНТАКТ === */
+.game-cover.kontakt-cover {
+    background-color: #000000;
+    padding: 20px;
+}
+
+.game-cover.kontakt-cover img {
+    max-height: 150px;
+    width: auto;
+    transition: transform 0.3s ease;
+}
+
+.game-card:hover .game-cover.kontakt-cover img {
+    transform: scale(1.08);
+}

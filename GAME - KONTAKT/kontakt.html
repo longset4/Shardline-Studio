@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>КОНТАКТ // 01 — Shardline Studio</title>
+    <link rel="stylesheet" href="kontakt.css">
+    <link rel="icon" href="img/logo-kontakt.png" type="image/png">
+</head>
+<body>
+
+    <!-- ПЛАШКА ВОЗВРАТА В СТУДИЮ -->
+    <div class="studio-bar">
+        <div class="container">
+            <a href="../index.html" class="back-link"><- SHARDLINE STUDIO</a>
+            <span class="bar-status">SYS // BUILD_01 • PYTHON</span>
+        </div>
+    </div>
+
+    <!-- ГЛАВНЫЙ ЭКРАН ИГРЫ -->
+    <section class="game-hero">
+        <div class="container">
+            <img src="img/logo-kontakt.png" alt="Логотип КОНТАКТ // 01" class="game-logo">
+            <div class="hero-badges">
+                <span class="badge-lime">СИМУЛЯТОР ЗНАКОМСТВ // ИИ</span>
+                <span class="badge-red">18+</span>
+            </div>
+            <h1>КОНТАКТ // 01</h1>
+            <p class="game-tagline">Локальный симулятор общения в дарк-мессенджере с живыми персонажами на базе нейросети. Переписывайся, повышай симпатию или улетай в чёрный список.</p>
+            <div class="hero-actions">
+                <a href="#download" class="btn-lime">[ СКАЧАТЬ БИЛД -> ]</a>
+                <a href="#features" class="btn-dark">[ О СИСТЕМЕ ]</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- О ПРОЕКТЕ -->
+    <section id="features" class="game-section">
+        <div class="container">
+            <h2 class="term-title">// О_ПРОЕКТЕ</h2>
+            <p class="lead-text">Никаких заготовленных веток диалогов. Каждый персонаж имеет свой характер, привычки и стиль общения, а ответы генерируются локальной нейросетью в реальном времени.</p>
+
+                        <div class="features-grid">
+                <div class="feature-card">
+                    <span class="card-tag">01 // ЛОКАЛЬНЫЙ ИИ</span>
+                    <h3>Живые диалоги без сценария</h3>
+                    <p>Персонажи отвечают в реальном времени, реагируют на твой стиль общения, могут писать первыми или уходить в оффлайн.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="card-tag">02 // СИСТЕМА СИМПАТИИ</span>
+                    <h3>Репутация и чёрный список</h3>
+                    <p>Следи за шкалой симпатии в чате. За грубость или токсичность бот заблокирует тебя и занесёт в ЧС с фиксацией причины.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="card-tag">03 // ПРИВАТНОСТЬ</span>
+                    <h3>100% локально на твоём ПК</h3>
+                    <p>Все аккаунты, переписки и профили хранятся исключительно на твоём устройстве без отправки на сторонние серверы.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+       <!-- КАДРЫ ИЗ ИГРЫ -->
+    <section class="game-section">
+        <div class="container">
+            <h2 class="term-title">// СКРИНШОТЫ_ИНТЕРФЕЙСА</h2>
+            <div class="screens-grid">
+                <div class="screen-box">
+                    <img src="img/ankety.png" alt="Лента анкет">
+                </div>
+                <div class="screen-box">
+                    <img src="img/chat.png" alt="Активный чат">
+                </div>
+                <div class="screen-box">
+                    <img src="img/profile.png" alt="Личное досье">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ДИСКЛЕЙМЕР 18+ -->
+    <section class="game-section">
+        <div class="container">
+            <div class="disclaimer-box">
+                <h3>ДИСКЛЕЙМЕР: 18+</h3>
+                <p>Все персонажи в симуляторе являются вымышленными, всем персонажам исполнилось 18 лет. Ответы генерируются локальной нейросетью в реальном времени и могут содержать нецензурную лексику. Все данные хранятся исключительно локально на вашем устройстве.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- БЛОК СКАЧИВАНИЯ -->
+    <section id="download" class="game-section download-block">
+        <div class="container">
+            <span class="term-sub">SYS // READY_TO_CONNECT</span>
+            <h2>ПОДКЛЮЧИТЬСЯ К СЕТИ</h2>
+            <p>Актуальная сборка для Windows (x64) • Локальный запуск</p>
+            <a href="#" class="btn-lime">[ СКАЧАТЬ КОНТАКТ // 01 (СКОРО) ]</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© SHARDLINE STUDIO // МЫ БЛИЖЕ, ЧЕМ КАЖЕМСЯ</p>
+        </div>
+    </footer>
+
+    <!-- МОДАЛЬНОЕ ОКНО ДЛЯ ПРОСМОТРА СКРИНШОТОВ -->
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+        <span class="lightbox-close">[ X ]</span>
+        <img id="lightbox-img" src="" alt="Просмотр скриншота">
+    </div>
+
+    <script>
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+
+        // Находим все картинки внутри скриншотов и вешаем клик
+        document.querySelectorAll('.screen-box img').forEach(img => {
+            img.addEventListener('click', () => {
+                lightboxImg.src = img.src;
+                lightbox.classList.add('active');
+            });
+        });
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+        }
+
+        // Закрытие по клавише Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+    </script>
+</body>
+</html>
